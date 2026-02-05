@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>DarkCom Forensics Report</title>
+
+<!-- PDF Library -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: "Courier New", monospace;
+}
+
+body{
+    background:#050505;
+    color:#fff;
+    overflow-x:hidden;
+}
+
+/* Animated Background */
+
+.background{
+    position:fixed;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+    z-index:-1;
+    overflow:hidden;
+}
+
+.triangle, .circle{
+    position:absolute;
+    opacity:0.15;
+    animation:float 20s infinite linear;
+}
+
+.triangle{
+    width:0;
+    height:0;
+    border-left:40px solid transparent;
+    border-right:40px solid transparent;
+    border-bottom:70px solid red;
+}
+
+.circle{
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    background:red;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(110vh) rotate(0deg);
+    }
+    to{
+        transform:translateY(-120vh) rotate(360deg);
+    }
+}
+
+/* Main Container */
+
+.container{
+    width:85%;
+    max-width:1000px;
+    margin:50px auto;
+    background:rgba(10,10,10,0.95);
+    border:2px solid red;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0 0 25px red;
+}
+
+/* Logo */
+
+.logo{
+    text-align:center;
+    font-size:48px;
+    color:red;
+    letter-spacing:4px;
+    margin-bottom:20px;
+    text-shadow:0 0 15px red;
+}
+
+/* Sections */
+
+.section{
+    margin:20px 0;
+    padding:15px;
+    border-left:4px solid red;
+    background:#0d0d0d;
+}
+
+/* Inputs */
+
+input, textarea{
+    width:100%;
+    padding:12px;
+    background:#000;
+    border:1px solid red;
+    color:white;
+    font-size:16px;
+    margin-top:8px;
+    border-radius:5px;
+}
+
+textarea{
+    height:200px;
+    resize:none;
+}
+
+/* Button */
+
+button{
+    width:100%;
+    padding:15px;
+    background:red;
+    color:black;
+    border:none;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+    margin-top:20px;
+    border-radius:5px;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#ff3333;
+    box-shadow:0 0 15px red;
+}
+
+.tools a{
+    color:#ff5555;
+    text-decoration:none;
+}
+
+.tools a:hover{
+    text-decoration:underline;
+}
+
+.footer{
+    text-align:center;
+    margin-top:25px;
+    color:#888;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Background -->
+<div class="background">
+
+    <div class="triangle" style="left:10%; animation-delay:0s;"></div>
+    <div class="triangle" style="left:70%; animation-delay:5s;"></div>
+    <div class="triangle" style="left:40%; animation-delay:10s;"></div>
+
+    <div class="circle" style="left:20%; animation-delay:3s;"></div>
+    <div class="circle" style="left:80%; animation-delay:7s;"></div>
+    <div class="circle" style="left:55%; animation-delay:12s;"></div>
+
+</div>
+
+
+<div class="container">
+
+    <!-- Logo -->
+    <div class="logo">DARKCOM FORENSICS</div>
+
+    <!-- Team -->
+    <div class="section">
+        <b>Forensics Team:</b><br>
+        Chaltu, Betsy, Hassan, and John
+    </div>
+
+    <!-- Mission -->
+    <div class="section">
+        <b>Mission Brief:</b><br><br>
+
+        Good Day! Your task today is to trace and learn the skills to analyze Bitcoin transactions
+        and identify the ransomware used.
+
+        <br><br>
+
+        DarkCom, an imaginary company invented by Rey, suffered a breach years ago. The old
+        forensics team lacked tools to trace the attackers. The case is now reopened.
+
+        The company paid ransom via BTC. The amount was undocumented. One encrypted file remains.
+
+        <br><br>
+        Good Luck!
+    </div>
+
+    <!-- Tools -->
+    <div class="section tools">
+        <b>Investigation Tools:</b><br><br>
+
+        <a href="https://live.blockcypher.com/" target="_blank">BlockCypher</a><br>
+        <a href="https://id-ransomware.malwarehunterteam.com/" target="_blank">ID Ransomware</a>
+    </div>
+
+    <!-- Questions -->
+    <div class="section">
+        <b>Investigation Questions:</b><br><br>
+
+        1. Check Transaction:<br>
+        <small>4a616f943720325cc87611bf4a3bbcf2b5071baf5aab9a0ffbb9297371377c41</small><br><br>
+
+        a. Total amount including fee (USD)?<br>
+        b. Block hash and total amount without fee (BTC & USD)?<br><br>
+
+        2. Ransomware Name & Decryptable Status?
+    </div>
+
+    <!-- Investigator -->
+    <div class="section">
+        <b>Investigator Name:</b>
+        <input type="text" id="name" placeholder="Enter your name here">
+    </div>
+
+    <!-- Answers -->
+    <div class="section">
+        <b>Investigation Answers:</b>
+        <textarea id="answers" placeholder="Write your detailed answers here..."></textarea>
+    </div>
+
+    <!-- Download -->
+    <button onclick="generatePDF()">
+        Download Final Report PDF
+    </button>
+
+    <div class="footer">
+        © DarkCom Cyber Forensics Simulation
+    </div>
+
+</div>
+
+
+<!-- PDF Script -->
+
+<script>
+
+function generatePDF(){
+
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF();
+
+    let name = document.getElementById("name").value;
+    let answers = document.getElementById("answers").value;
+
+    if(name.trim() === "" || answers.trim() === ""){
+        alert("Please complete all fields before downloading.");
+        return;
+    }
+
+    let y = 20;
+
+    doc.setFont("courier","bold");
+    doc.setFontSize(20);
+    doc.text("DARKCOM FORENSICS REPORT", 105, y, null, null, "center");
+
+    y += 15;
+
+    doc.setFontSize(12);
+    doc.setFont("courier","normal");
+
+    doc.text("Investigator: " + name, 20, y);
+    y += 10;
+
+    doc.text("Date: " + new Date().toLocaleString(), 20, y);
+    y += 15;
+
+    doc.setFont("courier","bold");
+    doc.text("Investigation Answers:", 20, y);
+
+    y += 10;
+
+    doc.setFont("courier","normal");
+
+    let splitText = doc.splitTextToSize(answers, 170);
+    doc.text(splitText, 20, y);
+
+    doc.save("DarkCom_Forensics_Report.pdf");
+
+}
+
+</script>
+
+</body>
+</html>
